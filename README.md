@@ -4,6 +4,8 @@
 
 Sales teams have more open deals than time. This project estimates each deal's chance of being won, ranks the open deals, and shows which factors moved each score.
 
+**[Try the live demo](https://deal-win-predictor.streamlit.app/)** (if it is asleep, click the button to wake it and wait about a minute)
+
 ![Scoring a deal and seeing the reasons](docs/score-a-deal.png)
 
 > **All data is synthetic.** I wrote the generator for this project. It contains no real company, customer or deal, and the results say nothing about real-world accuracy.
