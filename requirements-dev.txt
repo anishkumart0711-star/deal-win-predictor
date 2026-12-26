@@ -1,0 +1,7 @@
+# Also needed to retrain the models and run the tests
+-r requirements.txt
+catboost==1.2.10
+httpx==0.29.0
+pytest==9.2.0
+ruff==0.17.8
+xgboost==3.5.0
