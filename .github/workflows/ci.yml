@@ -19,3 +19,20 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t deal-win-predictor .
+      - run: docker run -d --name api -p 8000:8000 deal-win-predictor
+      - name: Check the API answers
+        run: |
+          for i in $(seq 30); do curl -fs localhost:8000/health && break; sleep 2; done
+          curl -fsS localhost:8000/predict -H 'Content-Type: application/json' -d '{
+            "industry": "Retail", "region": "Europe", "deal_type": "Renewal",
+            "lead_source": "Inbound", "deal_value_eur": 50000, "relationship_years": 3,
+            "competitors": 1, "discount_pct": 5, "decision_maker_engaged": true,
+            "meetings_last_30d": 2, "days_since_contact": 4, "deal_age_days": 30,
+            "rep_experience_years": 5}'
+      - if: failure()
+        run: docker logs api
